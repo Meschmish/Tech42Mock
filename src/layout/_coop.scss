@@ -1,0 +1,28 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+
+
+.coop {
+    width: 70%;
+    min-height: 200px; 
+    margin-top: 80px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.container {
+    display: flex;
+    gap: 50px;
+}
+
+.coop img {
+    height: 90px;
+    width: 90px;
+    border-radius: 50%;
+    object-fit: fill;
+}

@@ -1,0 +1,78 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+
+.header {
+    height: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 80px;
+    width: 90%;
+    cursor: pointer;
+    @include font-style;
+    @include mobile {
+    height: auto;
+    padding: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+.header p {
+
+  transition: transform 0.2s ease-out;
+}
+
+.header p:hover {
+    transform: scale(1.25);
+}
+
+.header-underline {
+  width: 90%;
+  height: 1.5px;
+  background-color: $grey-color;
+  margin-top: 40px;
+  position: relative;
+  animation: line-flash 12s infinite; 
+}
+
+.header-underline::after {
+  content: "";
+  position: absolute;
+  top: -2.25px; 
+  width: 6px;
+  height: 6px;
+  background-color: $cyan;
+  border-radius: 50%;
+  box-shadow: 0 0 8px $cyan;
+  opacity: 0;
+  animation: move-ball 12s infinite;
+}
+
+@keyframes move-ball {
+  0% { left: 0%; opacity: 0; }
+  5% { left: 0%; opacity: 1; }   
+  60% { left: 100%; opacity: 1; }
+  65%, 100% { left: 100%; opacity: 0; } 
+}
+
+@keyframes line-flash {
+  0%, 60% { 
+    background-color: $grey-color;
+    box-shadow: none;
+  }
+  65% { 
+    background-color: $cyan;
+    box-shadow: 0 60px 10px $cyan 0.3; 
+  }
+  75% { 
+    background-color: $grey-color;
+    box-shadow: none; 
+  }
+  100% { 
+    background-color: $grey-color;
+    box-shadow: none;
+  }
+}

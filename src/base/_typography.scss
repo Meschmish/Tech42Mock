@@ -1,0 +1,62 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+html {
+    height: 100%;
+}
+
+body {
+     margin: 0;
+     width: 100%; 
+     min-height: 100%;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     background-color: $primary-color;
+     caret-color: transparent;
+}
+
+p {
+    color: $white-color;
+    @include font-style;
+}
+
+h1 {
+    margin-top: -85px;
+    @include font-style;
+    color: $white-color;
+    letter-spacing: 15px;
+    font-size: 50px;
+    cursor: default;
+}
+
+h2 {
+    @include font-style;
+    color: $white-color;
+    letter-spacing: 2px;
+    font-size: 20px;
+    cursor: default;
+}
+
+h3 {
+    @include font-style;
+    color: $white-color;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba($grey-color, 0.1); 
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $grey-color; 
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 0.3s;
+}
+

@@ -1,0 +1,30 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.footer {
+  display: flex;
+  flex-direction: row; 
+  flex-wrap: wrap;       
+  align-items: center;    
+  justify-content: center; 
+  gap: 15px;
+  padding: 30px;
+  width: 90%;
+  margin: 2px auto; 
+}
+
+.footer p {
+  font-size: 12px;
+  margin: 0;
+  color: $white-color;
+}
+
+.footer i {
+  color: $secondary-color;
+  font-size: 2.5rem;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  &:hover {
+    transform: scale(1.1);
+  }
+}

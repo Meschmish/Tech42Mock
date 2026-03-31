@@ -1,0 +1,130 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+$exact-offset: ($node-size - $line-width) / 2 * -1;
+
+.t-symbol {
+  position: relative;
+  width: 150px;
+  height: 220px; 
+  margin: 45px auto;
+  margin-top: 100px;
+
+  .line {
+    position: absolute;
+    background: $cyan;
+    border-radius: $line-width;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      width: $node-size;
+      height: $node-size;
+      border: 2px solid $cyan;
+      background: $primary-color;
+      border-radius: 50%;
+      box-sizing: border-box;
+      z-index: 5;
+    }
+  }
+
+  .top {
+    width: 100%;
+    height: $line-width;
+    top: 0;
+    &::before { left: $exact-offset; top: $exact-offset;  animation: pulse-header 3s infinite; }
+    &::after { right: $exact-offset; top: $exact-offset;  animation: pulse-header 3s infinite; }
+  }
+
+  .left-angle {
+    width: 60px;
+    height: $line-width;
+    top: 20px;
+    left: 0;
+    &::before { left: $exact-offset; top: $exact-offset; } 
+    
+    &::after {
+      content: '';
+      width: $line-width;
+      height: 120px;
+      background: $cyan;
+      top: 0;
+      right: 0;
+      border: none;
+      border-radius: $line-width;
+    }
+
+    .node-fix::after {
+      content: '';
+      position: absolute;
+      right: $exact-offset;
+      top: 118.5px;
+      width: $node-size;
+      height: $node-size;
+      border: 2px solid $cyan;
+      background: $primary-color;
+      border-radius: 50%;
+      box-sizing: border-box;
+    }
+  }
+
+  .center {
+    width: $line-width;
+    height: 145px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 20px;
+    
+    &::before { top: $exact-offset; left: $exact-offset; }
+    &::after { 
+        bottom: $exact-offset; 
+        left: $exact-offset;
+         animation: pulse-header 3s infinite;
+    }
+  }
+
+  .right-angle {
+    width: 60px;
+    height: $line-width;
+    top: 20px;
+    right: 0;
+    &::after { right: $exact-offset; top: $exact-offset; }
+    
+    &::before {
+      content: '';
+      width: $line-width;
+      height: 120px;
+      background: $cyan;
+      top: 0;
+      left: 0;
+      border: none;
+      border-radius: $line-width;
+    }
+
+    .node-fix::after {
+      content: '';
+      position: absolute;
+      left: $exact-offset;
+      top: 118.5px;
+      width: $node-size;
+      height: $node-size;
+      border: 2px solid $cyan;
+      background: $primary-color;
+      border-radius: 50%;
+      box-sizing: border-box;
+    }
+  }
+}
+
+
+@keyframes pulse-header {
+  0% { 
+    box-shadow: 0 0 0 0 rgba($cyan, 0.6); 
+  }
+  70% { 
+    box-shadow: 0 0 10px 15px rgba($cyan, 0); 
+  }
+  100% { 
+    box-shadow: 0 0 0 0 rgba($cyan, 0); 
+  }
+}

@@ -1,0 +1,24 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: $grey-color;
+  color: $secondary-color;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+
+  &:hover {
+    transform: translateY(-5px);
+    background-color: lighten($grey-color, 10%);
+  }
+}
