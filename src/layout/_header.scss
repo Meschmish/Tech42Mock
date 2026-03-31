@@ -3,21 +3,35 @@
 
 
 .header {
-    height: 20px;
+    height: auto;
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 100px;
-    margin-top: 80px;
+    margin: 80px auto 0 auto;
     width: 90%;
     cursor: pointer;
     @include font-style;
+
     @include mobile {
-    height: auto;
-    padding: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+}
+
+.header-underline {
+    width: 98%;
+    height: 1.5px;
+    background-color: $grey-color;
+    margin-top: 20px;
+    position: relative;
+    animation: line-flash 12s infinite;
+
+    @include mobile {
+        width: 80%;
+    }
 }
 
 .header p {
@@ -27,15 +41,6 @@
 
 .header p:hover {
     transform: scale(1.25);
-}
-
-.header-underline {
-  width: 90%;
-  height: 1.5px;
-  background-color: $grey-color;
-  margin-top: 40px;
-  position: relative;
-  animation: line-flash 12s infinite; 
 }
 
 .header-underline::after {
@@ -65,7 +70,7 @@
   }
   65% { 
     background-color: $cyan;
-    box-shadow: 0 60px 10px $cyan 0.3; 
+    box-shadow: 0 5px 15px rgba($cyan, 0.6); 
   }
   75% { 
     background-color: $grey-color;
